@@ -1,42 +1,22 @@
 extends Node
 
 signal score_changed(new_score)
-signal hp_changed(new_hp)
-signal state_changed(new_state)
+signal game_over
 
-enum State { MENU, PLAY, PAUSE, GAMEOVER, VICTORY }
-var current_state = State.MENU
-var score = 0
-var hp = 3
+var score: int = 0
+var is_game_over: bool = false
 
-func _ready():
-    emit_signal("state_changed", current_state)
+func add_score(amount: int) -> void:
+if is_game_over: return
+score += amount
+score_changed.emit(score)
 
-func start_game():
-    score = 0
-    hp = 3
-    current_state = State.PLAY
-    emit_signal("score_changed", score)
-    emit_signal("hp_changed", hp)
-    emit_signal("state_changed", current_state)
+func trigger_game_over() -> void:
+if is_game_over: return
+is_game_over = true
+game_over.emit()
 
-func add_score(amount):
-    score += amount
-    emit_signal("score_changed", score)
-
-func take_damage():
-    hp -= 1
-    emit_signal("hp_changed", hp)
-    if hp <= 0:
-        game_over()
-
-func game_over():
-    current_state = State.GAMEOVER
-    emit_signal("state_changed", current_state)
-
-func victory():
-    current_state = State.VICTORY
-    emit_signal("state_changed", current_state)
-
-func restart():
-    start_game()
+func restart() -> void:
+score = 0
+is_game_over = false
+get_tree().reload_current_scene()
