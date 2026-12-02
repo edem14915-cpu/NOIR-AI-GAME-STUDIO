@@ -1,0 +1,18 @@
+[gd_scene load_steps=6 format=3 uid="UID-LEVEL1"]
+[ext_resource path="res://scripts/enemy.gd" type="Script" id=1]
+[ext_resource path="res://scripts/pickup.gd" type="Script" id=2]
+[node name="Level1" type="Node2D"]
+[node name="Platform1" type="StaticBody2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1"]
+shape=RectangleShape2D { extents = Vector2(200,16) }
+position = Vector2(0,200)
+[node name="Enemy1" type="CharacterBody2D" parent="."]
+script=ExtResource( 1 )
+position = Vector2(150,180)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy1"]
+shape=RectangleShape2D { extents = Vector2(12,12) }
+[node name="Pickup1" type="Area2D" parent="."]
+script=ExtResource( 2 )
+position = Vector2(50,180)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pickup1"]
+shape=CircleShape2D { radius = 8 }
