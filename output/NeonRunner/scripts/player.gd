@@ -24,15 +24,7 @@ func _physics_process(delta):
         coyote_timer = 0.0
     if Input.is_action_just_pressed("ui_up") and coyote_timer <= coyote_time:
         velocity.y = jump_velocity
-    velocity.y += 20 # gravity
+    velocity.y += 980 * delta
     move_and_slide()
 
-func _on_Pickup_body_entered(body):
-    if body == self:
-        game_manager.add_score(1)
-        $Pickup.queue_free()
 
-func _on_Enemy_body_entered(body):
-    if body == self:
-        game_manager.take_damage()
-        # optional knockback
