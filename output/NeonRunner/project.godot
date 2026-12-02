@@ -1,14 +1,23 @@
-[gd_project]
+; Engine configuration file.
 config_version=5
-run/main_scene="res://scenes/Main.tscn"
-[rendering]
-textures/vram_compression/import_etc2_astc=true
-rendering_method="mobile"
-[window]
-handheld/orientation=1
-[autoload]
-GameManager="*res://scripts/game_manager.gd"
 
 [application]
-config/icon="res://icon.png"
+
 config/name="Neon Runner"
+config/icon="res://icon.png"
+run/main_scene="res://scenes/Main.tscn"
+run/max_fps=90
+
+[autoload]
+
+GameManager="*res://scripts/game_manager.gd"
+
+[display]
+
+window/handheld/orientation=1
+window/frame_pacing/android/enable_frame_pacing=true
+
+[rendering]
+
+textures/vram_compression/import_etc2_astc=true
+renderer/rendering_method="mobile"
