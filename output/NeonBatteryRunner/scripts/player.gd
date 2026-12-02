@@ -5,6 +5,8 @@ const JUMP_VELOCITY = -600.0
 const GRAVITY = 1500.0
 
 var coyote_time = 0.1
+var move_dir = 0.0
+var jump_pressed = false
 var coyote_timer = 0.0
 
 func _physics_process(delta):
@@ -21,12 +23,13 @@ func _physics_process(delta):
 		coyote_timer = 0.0
 
 	# Jump
-	if Input.is_action_just_pressed("jump") and coyote_timer <= coyote_time:
+	if jump_pressed and coyote_timer <= coyote_time:
 		velocity.y = JUMP_VELOCITY
+		jump_pressed = false
 		coyote_timer = coyote_time + 1.0
 
 	# Horizontal
-	var direction = Input.get_axis("move_left", "move_right")
+	var direction = move_dir
 	if direction:
 		velocity.x = direction * SPEED
 	else:
