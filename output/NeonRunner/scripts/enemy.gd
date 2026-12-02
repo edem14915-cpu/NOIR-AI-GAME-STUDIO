@@ -1,24 +1,24 @@
 extends CharacterBody2D
 
-@onready var game_manager = get_node("/root/GameManager")
-var patrol_distance = 150
-var speed = 100
-var start_position = Vector2()
-var moving_right = true
+const SPEED = 100.0
+var direction = 1
+var start_x = 0.0
 
 func _ready():
-    start_position = global_position
+start_x = position.x
 
 func _physics_process(delta):
-    var target_x = start_position.x + (patrol_distance if moving_right else -patrol_distance)
-    if moving_right and global_position.x >= target_x:
-        moving_right = false
-    elif not moving_right and global_position.x <= target_x:
-        moving_right = true
-    velocity.x = speed if moving_right else -speed
-    velocity.y += 20
-    move_and_slide()
+if GameManager.is_game_over:
+
+
+position.x += SPEED * direction * delta
+
+# Патруль туда-сюда
+if position.x > start_x + 100:
+ = -1
+elif position.x < start_x - 100:
+ = 1
 
 func _on_body_entered(body):
-    if body.is_in_group("Player"):
-        game_manager.take_damage()
+if body.name == "Player":
+ager.trigger_game_over()
