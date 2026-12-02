@@ -22,7 +22,6 @@ func _ready():
 	jump_btn.button_down.connect(func(): Input.action_press("jump"))
 	jump_btn.button_up.connect(func(): Input.action_release("jump"))
 	
-	# Скрываем кнопки управления в меню
 	left_btn.visible = false
 	right_btn.visible = false
 	jump_btn.visible = false
