@@ -1,7 +1,6 @@
 extends CanvasLayer
 
 @onready var score_label = $ScoreLabel
-@onready var game_over_label = $GameOverLabel
 @onready var menu_screen = $MenuScreen
 @onready var left_btn = $LeftButton
 @onready var right_btn = $RightButton
@@ -15,19 +14,20 @@ func _process(_delta):
 
 func _ready():
 	GameManager.score_changed.connect(_on_score_changed)
-	GameManager.game_over.connect(_on_game_over)
 	
+	# Подключаем кнопку старта
 	$MenuScreen/StartButton.pressed.connect(_on_start_pressed)
 	
-	left_btn.button_down.connect(_on_left_down)
-	left_btn.button_up.connect(_on_left_up)
+	# Подключаем кнопки движения (нажатие и отпускание)
+	left_btn.button_down.connect(func(): _on_move_pressed(-1))
+	left_btn.button_up.connect(func(): _on_move_released())
 	
-	right_btn.button_down.connect(_on_right_down)
-	right_btn.button_up.connect(_on_right_up)
+	right_btn.button_down.connect(func(): _on_move_pressed(1))
+	right_btn.button_up.connect(func(): _on_move_released())
 	
-	jump_btn.button_down.connect(_on_jump_down)
-	jump_btn.button_up.connect(_on_jump_up)
+	jump_btn.button_down.connect(_on_jump_pressed)
 	
+	# Скрываем кнопки до старта
 	left_btn.visible = false
 	right_btn.visible = false
 	jump_btn.visible = false
@@ -43,29 +43,15 @@ func _on_start_pressed():
 func _on_score_changed(new_score):
 	score_label.text = "Score: %d" % new_score
 
-func _on_game_over():
-	game_over_label.visible = true
-
-func _on_left_down():
+# --- Логика кнопок ---
+func _on_move_pressed(dir: float):
 	if player:
-		player.move_dir = -1.0
+		player.set_move(dir)
 
-func _on_left_up():
-	if player and player.move_dir < 0:
-		player.move_dir = 0.0
-
-func _on_right_down():
+func _on_move_released():
 	if player:
-		player.move_dir = 1.0
+		player.set_move(0.0)
 
-func _on_right_up():
-	if player and player.move_dir > 0:
-		player.move_dir = 0.0
-
-func _on_jump_down():
+func _on_jump_pressed():
 	if player:
-		player.jump_pressed = true
-
-func _on_jump_up():
-	if player:
-		player.jump_pressed = false
+		player.do_jump()
