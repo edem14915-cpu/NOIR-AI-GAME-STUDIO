@@ -15,19 +15,16 @@ func _process(_delta):
 func _ready():
 	GameManager.score_changed.connect(_on_score_changed)
 	
-	# Подключаем кнопку старта
 	$MenuScreen/StartButton.pressed.connect(_on_start_pressed)
 	
-	# Подключаем кнопки движения (нажатие и отпускание)
-	left_btn.button_down.connect(func(): _on_move_pressed(-1))
-	left_btn.button_up.connect(func(): _on_move_released())
+	left_btn.button_down.connect(_on_left_down)
+	left_btn.button_up.connect(_on_left_up)
 	
-	right_btn.button_down.connect(func(): _on_move_pressed(1))
-	right_btn.button_up.connect(func(): _on_move_released())
+	right_btn.button_down.connect(_on_right_down)
+	right_btn.button_up.connect(_on_right_up)
 	
-	jump_btn.button_down.connect(_on_jump_pressed)
+	jump_btn.button_down.connect(_on_jump_down)
 	
-	# Скрываем кнопки до старта
 	left_btn.visible = false
 	right_btn.visible = false
 	jump_btn.visible = false
@@ -43,15 +40,28 @@ func _on_start_pressed():
 func _on_score_changed(new_score):
 	score_label.text = "Score: %d" % new_score
 
-# --- Логика кнопок ---
-func _on_move_pressed(dir: float):
+func _on_left_down():
 	if player:
-		player.set_move(dir)
+		player.set_move(-1.0)
+	else:
+		print("PLAYER IS NULL (Left)")
 
-func _on_move_released():
+func _on_left_up():
 	if player:
 		player.set_move(0.0)
 
-func _on_jump_pressed():
+func _on_right_down():
+	if player:
+		player.set_move(1.0)
+	else:
+		print("PLAYER IS NULL (Right)")
+
+func _on_right_up():
+	if player:
+		player.set_move(0.0)
+
+func _on_jump_down():
 	if player:
 		player.do_jump()
+	else:
+		print("PLAYER IS NULL (Jump)")
